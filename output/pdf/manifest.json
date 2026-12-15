@@ -1,11 +1,11 @@
 {
   "edition": "0.0.1",
-  "revision_date": "2026-09-16",
+  "revision_date": "2026-12-15",
   "books": [
     {
       "file": "问玄东方_产品使用手册.pdf",
-      "bytes": 2692523,
-      "sha256": "6cadccd64de6437b9a83d59d5b2ee804c5a949ab56c37fed74b2f3a1ce200538",
+      "bytes": 2703576,
+      "sha256": "73bf57212623262fbd4bed5e281eac078dd394eed38bc77418440b82e49ce7ce",
       "source_files": [
         "产品使用手册.md",
         "manual/DIY创作与定制.md",
@@ -17,8 +17,8 @@
     },
     {
       "file": "问玄东方_视觉设计与交互手册.pdf",
-      "bytes": 4012013,
-      "sha256": "ae44980687c36252e7dc79fd18de73bd67e48390e946a1b397fb42fced508a93",
+      "bytes": 3791209,
+      "sha256": "512c31bf393e26f1b95207d750193f92221c01f1260ac42c2b5947e8581303cb",
       "source_files": [
         "视觉设计与交互手册.md"
       ]

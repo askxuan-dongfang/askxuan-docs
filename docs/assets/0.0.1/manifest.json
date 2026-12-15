@@ -36,6 +36,15 @@
     "sha256": "ad54fc2d8764e21a0fdef6d2e32612f88761f3be8fcd20564008f9de78540152"
   },
   {
+    "file": "h5-home-20260916.png",
+    "format": "PNG",
+    "size": [
+      430,
+      932
+    ],
+    "sha256": "2e688674bb997583159d359b0eb30051d69c30f318d959ad49868f9a16592ffc"
+  },
+  {
     "file": "h5-home-dark.jpg",
     "format": "JPEG",
     "size": [
@@ -81,6 +90,15 @@
     "sha256": "fc78a8458020d69aaf7df49b6954683a7a7cd3e99a2bcef13be8bac301eac3a9"
   },
   {
+    "file": "ios-home-20260916.png",
+    "format": "PNG",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "b246f85fa26c04e724254ee1843a2ddab656370624acefe73185327a67dd943a"
+  },
+  {
     "file": "plate-01-colors.png",
     "format": "PNG",
     "size": [
@@ -105,7 +123,7 @@
       1400,
       950
     ],
-    "sha256": "0214d1c56d15a107606d56abf48ed258959d81eb75dbe23a8301f64a5f17c197"
+    "sha256": "095005a5d6314f0eec106b34eda44be830183bc48948799707a878480b603f3d"
   },
   {
     "file": "plate-04-motion.png",
@@ -114,7 +132,7 @@
       1400,
       950
     ],
-    "sha256": "69eff531ebc29b96f8c31f74fff0f3a33a70cc36b2ecc4b5df663a9898a82334"
+    "sha256": "48e15396ca22efb54ec9dc7dfe1511f9459e34ee38e81f2df347027c2a2f009f"
   },
   {
     "file": "plate-05-components.png",
@@ -151,27 +169,5 @@
       720
     ],
     "sha256": "a8255647c238606ff820dcac625e26a46cc1a78b4b3e7184f99fd6257ba8e261"
-  },
-  {
-    "file": "h5-home-20260916.png",
-    "format": "PNG",
-    "size": [
-      430,
-      932
-    ],
-    "sha256": "2e688674bb997583159d359b0eb30051d69c30f318d959ad49868f9a16592ffc",
-    "observed": "2026-09-16",
-    "source": "production H5 browser"
-  },
-  {
-    "file": "ios-home-20260916.png",
-    "format": "PNG",
-    "size": [
-      1206,
-      2622
-    ],
-    "sha256": "b246f85fa26c04e724254ee1843a2ddab656370624acefe73185327a67dd943a",
-    "observed": "2026-09-16",
-    "source": "iOS simulator UI test, local ebd931d"
   }
 ]

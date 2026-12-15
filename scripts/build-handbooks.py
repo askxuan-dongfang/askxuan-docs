@@ -223,4 +223,4 @@ if __name__=='__main__':
         previous=json.loads((args.output/'manifest.json').read_text())['books']
         updated={x['file']:x for x in previous+result}
         result=[updated[b['file']] for b in BOOKS if b['file'] in updated]
-    (args.output/'manifest.json').write_text(json.dumps({'edition':VERSION,'revision_date':'2026-09-16','books':result},ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False,indent=2))
+    (args.output/'manifest.json').write_text(json.dumps({'edition':VERSION,'revision_date':'2026-12-15','books':result},ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False,indent=2))
