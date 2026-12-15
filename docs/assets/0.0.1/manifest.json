@@ -90,6 +90,24 @@
     "sha256": "fc78a8458020d69aaf7df49b6954683a7a7cd3e99a2bcef13be8bac301eac3a9"
   },
   {
+    "file": "home-type-a-1.png",
+    "format": "PNG",
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "6ae96f49683b1c6047ce7d8fbea2f44f24553fdc8b044f948525648f8fc90956"
+  },
+  {
+    "file": "home-type-a-2.png",
+    "format": "PNG",
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "2cc1dfc9eae45224f891f669e4e320dfe0125dc6e3b094ba4e7d4f43570dc138"
+  },
+  {
     "file": "ios-home-20260916.png",
     "format": "PNG",
     "size": [
