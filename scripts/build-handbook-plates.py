@@ -142,15 +142,21 @@ def plate_logos(path, tokens, frontend):
 
 
 def plate_typography(path, tokens, frontend):
-    p = Plate(path, '03 / TYPOGRAPHY', '标题有气质，正文与数字清楚', '示例用于比较文字角色；字号标签来自源码，图版不是设备像素截图。')
+    p = Plate(path, '03 / TYPOGRAPHY', '标题有气质，正文与数字清楚', '方案 A · 同源字标、宋体标题与系统黑体正文。下方列出 Web 默认字号与原生角色。')
     p.rect(56,185,1288,214,'#FFFDF8',18)
-    p.text('让每一次探索，有迹可循',86,213,40,INK,'Brand')
+    p.text('一串珠，一份心意',86,213,40,INK,'Title')
     p.text('正文、输入和操作使用无衬线，让信息保持连贯。',86,277,26)
     p.text('¥12,345.67   /   1,024 积分',86,330,35)
     for x,title in [(56,'Web / CSS 像素角色'),(727,'iOS / Dynamic Type 角色')]:
         p.text(title,x,437,27,INK,'Brand')
-    left=[('11 / 12 / 13px','小标签 / 说明 / 标签'),('14 / 15 / 16px','正文 / 控件 / 阅读'),('17 / 18 / 20px','导航 / 卡片 / 区块'),('24 / 28 / 32px','页面 / 主视觉 / 展示'),('36 / 48px','统计数字；明确单位')]
-    right=[('caption2 / caption','默认 11 / 12pt'),('footnote / subheadline','默认 13 / 15pt'),('body','阅读默认 17pt'),('标题 relativeTo','衬线随语义字号缩放'),('数字 ScaledMetric','系统无衬线 + 等宽数字')]
+    roles = tokens['typeRoles']
+    left=[(' / '.join(str(roles[k]['size']) for k in keys)+' px', title) for keys, title in [
+        (('tab', 'meta', 'detail'), '底栏 / 说明 / 规格'),
+        (('body', 'chat', 'report'), '界面 / 对话 / 报告'),
+        (('section', 'page', 'hero'), '分区 / 页面 / 文化标题'),
+        (('figure', 'total', 'metric'), '时间 / 合计 / 指标'),
+        (('column', 'cell', 'admin'), '表头 / 数据 / 后台标题')]]
+    right=[('caption / footnote','底栏 / 辅助文字'),('subheadline / callout','界面 / 操作'),('body','阅读默认 17pt'),('标题 relativeTo','衬线随语义字号缩放'),('数字 ScaledMetric','系统无衬线 + 等宽数字')]
     for x,rows in [(56,left),(727,right)]:
         for i,(a,b) in enumerate(rows):
             y=487+i*54
@@ -159,26 +165,30 @@ def plate_typography(path, tokens, frontend):
             p.text(b,x+305,y,20,MUTED,max_width=310)
     p.rect(56,789,1288,77,'#EFEDE3',12)
     p.text('字重 400 / 500 / 600',77,805,21)
-    p.text('标题 1.5 · 正文 1.7 · 阅读 1.9 · 控件 1.5',430,805,21)
+    p.text('文化标题 500 · 字标 600 · 对话 16/28 · 报告 17/31',430,805,21)
     p.text('iOS 默认字号可增长；H5 触控输入采用至少 16px，金额不使用装饰字距。',77,838,20,MUTED)
     p.finish()
 
 
 def plate_motion(path, tokens, frontend):
     p = Plate(path, '04 / MOTION', '短反馈，保留原生节奏', '动效描述状态变化；减少动态效果时保留内容、结果与可操作性。')
-    for x,title,curve,rows in [(56,'Web','(.2, .7, .2, 1)',[('按下 / fast',120),('变化 / standard',200),('进入 / enter',280),('退出 / exit',160)]),
-                                (722,'iOS','(.2, .8, .2, 1)',[('按下 / press',120),('选择 / selection',200),('呈现 / reveal',280)])]:
+    motion=tokens['motion']
+    duration=motion['duration']
+    curve=motion['ease'].replace('cubic-bezier','')
+    for x,title,rows in [(56,'Web',[('按下 / fast','fast'),('变化 / standard','standard'),('进入 / enter','enter'),('退出 / exit','exit')]),
+                         (722,'iOS',[('按下 / press','fast'),('选择 / selection','standard'),('呈现 / reveal','enter'),('退出 / exit','exit')])]:
         p.rect(x,185,622,364,'#FFFDF8',18)
         p.text(title,x+24,209,28,INK,'Brand')
         p.text(curve,x+214,219,21,MUTED)
-        for i,(label,ms) in enumerate(rows):
+        for i,(label,key) in enumerate(rows):
+            ms=duration[key]
             y=278+i*59
             p.text(label,x+24,y,20)
             p.rect(x+219,y+1,300,21,'#EFEDE3',6)
             p.rect(x+219,y+1,ms,21,'#284D43' if x==56 else '#84673D',6)
             p.text(str(ms)+'ms',x+531,y,18)
     p.text('Web 落稳曲线：(.22, 1, .36, 1)',80,569,20,MUTED)
-    p.text('原生导航 / sheet 由系统控制；无统一 160ms 退出。',742,569,20,MUTED)
+    p.text('原生导航与系统面板保留系统节奏。',742,569,20,MUTED)
     p.rect(56,616,622,244,'#2A1E1A',18)
     p.rect(722,616,622,244,'#2A1E1A',18)
     for x,title,body in [(56,'Web：prefers-reduced-motion','取消位移、延迟和重复装饰；\n通用时长 .01ms，弹层可立即关闭。\n焦点返回与滚动锁仍正常完成。'),(722,'iOS：减少动态效果','取消缩放、数字与入场过渡；\n保留即时明暗反馈和系统操作。\nDynamic Type 不受动画开关影响。')]:
@@ -269,6 +279,7 @@ def main():
     docs=Path(__file__).resolve().parents[1]
     output=docs/'docs/assets/0.0.1'
     output.mkdir(parents=True,exist_ok=True)
+    pdfmetrics.registerFont(TTFont('Title',str(frontend/'packages/design-tokens/fonts/AskXuanSerif-Medium.ttf')))
     pdfmetrics.registerFont(TTFont('Brand',str(frontend/'packages/design-tokens/fonts/AskXuanSerif-Semibold.ttf')))
     pdfmetrics.registerFont(TTFont('Body','/System/Library/Fonts/Supplemental/Arial Unicode.ttf'))
     tokens=json.loads((frontend/'packages/design-tokens/tokens.json').read_text())
